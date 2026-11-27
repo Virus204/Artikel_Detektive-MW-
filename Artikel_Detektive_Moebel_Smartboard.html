@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artikel-Detektive: Möbel-Mission</title>
+<style>
+:root{--ink:#193452;--blue:#438bdc;--pink:#df76a5;--green:#4caf85;--gold:#f3c85b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#dff2ff,#fce9f2);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{padding:12px 3vw;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(24px,4vw,40px);margin:4px 0}.sub{margin:0;font-size:clamp(14px,2vw,18px)}
+main{max-width:1150px;margin:auto;padding:8px 3vw 28px}.panel{background:#ffffffed;border:3px solid white;border-radius:24px;padding:clamp(15px,3vw,28px);box-shadow:0 12px 28px #19345218;margin:12px 0}
+.center{text-align:center}h2{font-size:clamp(22px,3vw,32px);margin:8px 0 14px}p{font-size:clamp(16px,2vw,20px);line-height:1.55}
+.pill{background:white;padding:10px 16px;border-radius:30px;font-weight:bold}.characters,.choices,.furniture-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px auto}
+.character{color:white;border-radius:20px;padding:12px 6px;font-size:clamp(16px,2vw,21px);font-weight:bold}.character span{display:block;font-size:clamp(42px,7vw,70px)}
+.der{background:var(--blue)}.die{background:var(--pink)}.das{background:var(--green)}
+button{border:0;border-radius:16px;padding:13px 18px;font-size:clamp(17px,2vw,22px);font-weight:bold;cursor:pointer;min-height:54px;touch-action:manipulation;box-shadow:0 4px 0 #19345220}
+button:focus{outline:4px solid var(--gold);outline-offset:2px}.primary{background:var(--gold);color:#493b12}.secondary{background:#eaf1fa;color:var(--ink)}
+.choice{color:white;font-size:clamp(23px,3vw,30px);min-height:75px}.word{font-size:clamp(35px,6vw,60px);font-weight:900;margin:8px}.picture{font-size:clamp(75px,12vw,115px);line-height:1.25}
+.feedback{font-size:clamp(18px,2.4vw,25px);font-weight:bold;min-height:38px;margin:12px}.small{font-size:14px;color:#53677f}
+.progress{height:13px;background:#e7edf5;border-radius:20px;overflow:hidden;margin:12px 0}.progress div{height:100%;background:linear-gradient(90deg,#55b88a,#f4c95d);width:0%;transition:width .25s}
+.hidden{display:none!important}.teamrow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.team{background:#f0f4f9;border-radius:12px;padding:9px 13px;font-weight:bold}
+.wordbank{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:16px 0}.wordchip{background:white;border:2px solid #d2dfec;box-shadow:none}
+.wordchip.selected{background:#fff2bd;border-color:#d7a500}.sortgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bucket{border:3px dashed #fff;border-radius:18px;min-height:135px;padding:10px;color:white}.bucket h3{font-size:26px;margin:0 0 8px}.bucket button{background:#fff;color:var(--ink);box-shadow:none;margin:3px;min-height:42px;padding:8px 12px}
+.furniture-grid{max-width:800px}.furniture-card{background:#f8fbff;border:2px solid #e1eaf3;border-radius:18px;padding:12px}.furniture-card .emoji{font-size:50px}.furniture-card b{display:block;font-size:19px}
+.badge{display:inline-block;background:#fff3c7;border-radius:30px;padding:7px 13px;font-weight:bold}
+footer{text-align:center;color:#53677f;padding:10px}
+@media(max-width:600px){.characters,.choices,.furniture-grid{gap:6px}.character{padding:8px 3px}.sortgrid{gap:5px}.bucket{padding:5px}.bucket button{font-size:15px}}
+</style></head>
+<body>
+<header><div><h1>🕵️ Artikel-Detektive</h1><p class="sub">Möbel-Mission: أنقذوا أثاث البيت!</p></div><div class="pill">⭐ النقاط: <span id="score">0</span></div></header>
+<main>
+<section id="home" class="panel center">
+<h2>مرحبًا في مهمة أثاث البيت!</h2>
+<p>اختفت أدوات التعريف من بيت الكلمات. ساعدوا المحققين الثلاثة في إعادة كل قطعة أثاث إلى غرفتها الصحيحة.</p>
+<div class="characters"><div class="character der"><span>🕵️‍♂️</span>Herr DER</div><div class="character die"><span>🕵️‍♀️</span>Frau DIE</div><div class="character das"><span>🤖</span>Roboter DAS</div></div>
+<div class="badge">🏠 موضوعنا اليوم: Möbel im Haus</div>
+<p><b>طريقة اللعب:</b> قسّموا الفصل إلى 3 فرق. يتناوب الطلاب على لمس الإجابة على السبورة. كل إجابة صحيحة = نجمة.</p>
+<div class="furniture-grid">
+<div class="furniture-card"><div class="emoji">🪑</div><b>der Stuhl</b></div><div class="furniture-card"><div class="emoji">🛋️</div><b>das Sofa</b></div><div class="furniture-card"><div class="emoji">🛏️</div><b>das Bett</b></div>
+</div>
+<button class="primary" onclick="startQuiz()">ابدأ المهمة 🚀</button>
+<p class="small">تعمل اللعبة دون إنترنت بعد تنزيل الملف وفتحه في المتصفح.</p>
+</section>
+
+<section id="quiz" class="panel center hidden">
+<div class="teamrow"><span class="team">🟦 فريق DER</span><span class="team">🩷 فريق DIE</span><span class="team">🟩 فريق DAS</span></div>
+<div class="small" id="quizCount"></div><div class="progress"><div id="quizProgress"></div></div>
+<h2>المهمة الأولى: اختر أداة قطعة الأثاث</h2><div class="picture" id="quizPic"></div><div class="word" id="quizWord"></div>
+<div class="choices"><button class="choice der" onclick="answerQuiz('der')">der</button><button class="choice die" onclick="answerQuiz('die')">die</button><button class="choice das" onclick="answerQuiz('das')">das</button></div>
+<div class="feedback" id="quizFeedback" aria-live="polite"></div><button id="quizNext" class="primary hidden" onclick="nextQuiz()">التالي ←</button>
+</section>
+
+<section id="sort" class="panel center hidden">
+<h2>المهمة الثانية: رتّبوا الأثاث في الغرف!</h2><p>المسوا كلمة أولًا، ثم اختاروا صندوق الأداة الصحيحة.</p>
+<div class="wordbank" id="wordBank"></div>
+<div class="sortgrid"><div class="bucket der"><h3>DER</h3><div id="derBucket"></div></div><div class="bucket die"><h3>DIE</h3><div id="dieBucket"></div></div><div class="bucket das"><h3>DAS</h3><div id="dasBucket"></div></div></div>
+<div class="feedback" id="sortFeedback" aria-live="polite"></div><button class="primary" onclick="finishSort()">إنهاء المهمة ←</button>
+</section>
+
+<section id="errors" class="panel center hidden">
+<h2>المهمة الثالثة: اكتشفوا الخطأ!</h2><p>هل أداة التعريف صحيحة مع قطعة الأثاث؟</p>
+<div class="picture" id="errorPic"></div><div class="word" id="errorPhrase"></div>
+<div class="choices"><button class="choice" style="background:#4caf85" onclick="answerError(true)">صحيح ✓</button><button class="choice" style="background:#df7676" onclick="answerError(false)">خطأ ✗</button></div>
+<div class="feedback" id="errorFeedback" aria-live="polite"></div><button id="errorNext" class="primary hidden" onclick="nextError()">التالي ←</button>
+</section>
+
+<section id="final" class="panel center hidden">
+<h2>🏆 أحسنتم يا محققي أدوات التعريف!</h2><div class="picture">🏠🛋️🪑🎉</div><div class="word">Das Haus ist gerettet!</div>
+<p id="resultText"></p><p>تذكّروا: احفظوا الاسم دائمًا مع أداة التعريف: <b>der Tisch</b> وليس Tisch فقط.</p>
+<button class="primary" onclick="restart()">العبوا مرة أخرى 🔄</button>
+</section>
+</main><footer>Artikel-Detektive · Möbel · Deutsch A1 · الصف الثالث الابتدائي</footer>
+<script>
+const quizItems=[
+{w:"Tisch",a:"der",p:"🪵"},{w:"Stuhl",a:"der",p:"🪑"},{w:"Lampe",a:"die",p:"💡"},
+{w:"Bett",a:"das",p:"🛏️"},{w:"Sofa",a:"das",p:"🛋️"},{w:"Tür",a:"die",p:"🚪"},
+{w:"Schrank",a:"der",p:"🚪"},{w:"Uhr",a:"die",p:"🕒"},{w:"Fenster",a:"das",p:"🪟"},
+{w:"Regal",a:"das",p:"📚"},{w:"Kommode",a:"die",p:"🗄️"},{w:"Teppich",a:"der",p:"🧶"}
+];
+const sortItems=[{w:"Spiegel",a:"der"},{w:"Küche",a:"die"},{w:"Kissen",a:"das"},{w:"Schreibtisch",a:"der"},{w:"Decke",a:"die"},{w:"Bild",a:"das"}];
+const errorItems=[{w:"Lampe",a:"die",shown:"der Lampe",p:"💡"},{w:"Bett",a:"das",shown:"das Bett",p:"🛏️"},{w:"Stuhl",a:"der",shown:"die Stuhl",p:"🪑"},{w:"Sofa",a:"das",shown:"das Sofa",p:"🛋️"},{w:"Uhr",a:"die",shown:"das Uhr",p:"🕒"},{w:"Tisch",a:"der",shown:"der Tisch",p:"🪵"}];
+let score=0,qi=0,ei=0,selected=null,sortDone=0;
+function show(id){["home","quiz","sort","errors","final"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
+function addScore(){score++;document.getElementById("score").textContent=score}
+function startQuiz(){score=0;qi=0;document.getElementById("score").textContent=0;show("quiz");renderQuiz()}
+function renderQuiz(){let x=quizItems[qi];document.getElementById("quizCount").textContent=`السؤال ${qi+1} من ${quizItems.length}`;document.getElementById("quizProgress").style.width=(qi/quizItems.length*100)+"%";document.getElementById("quizPic").textContent=x.p;document.getElementById("quizWord").textContent=x.w;document.getElementById("quizFeedback").textContent="";document.getElementById("quizNext").classList.add("hidden");document.querySelectorAll("#quiz .choice").forEach(b=>b.disabled=false)}
+function answerQuiz(a){let x=quizItems[qi];document.querySelectorAll("#quiz .choice").forEach(b=>b.disabled=true);if(a===x.a){addScore();document.getElementById("quizFeedback").textContent=`Richtig! ${a} ${x.w} ⭐`}else{document.getElementById("quizFeedback").textContent=`حاولوا تذكر الأداة: ${x.a} ${x.w} 💡`}document.getElementById("quizNext").classList.remove("hidden")}
+function nextQuiz(){qi++;if(qi<quizItems.length)renderQuiz();else{show("sort");renderSort()}}
+function renderSort(){selected=null;sortDone=0;sortItems.forEach(x=>delete x.placed);document.getElementById("sortFeedback").textContent="";["der","die","das"].forEach(a=>document.getElementById(a+"Bucket").innerHTML="");let bank=document.getElementById("wordBank");bank.innerHTML="";sortItems.forEach((x,i)=>{let b=document.createElement("button");b.className="wordchip";b.textContent=x.w;b.onclick=()=>{selected=i;document.querySelectorAll(".wordchip").forEach(z=>z.classList.remove("selected"));b.classList.add("selected")};bank.appendChild(b)});document.querySelectorAll(".bucket").forEach(b=>b.onclick=()=>placeWord(b.querySelector("h3").textContent.toLowerCase()))}
+function placeWord(a){if(selected===null){document.getElementById("sortFeedback").textContent="اختاروا كلمة أولًا!";return}let x=sortItems[selected];if(x.placed)return;if(a===x.a){x.placed=true;sortDone++;addScore();let b=document.createElement("button");b.textContent=x.w+" ✓";document.getElementById(a+"Bucket").appendChild(b);document.querySelectorAll(".wordchip")[selected].style.visibility="hidden";document.getElementById("sortFeedback").textContent="Sehr gut! تصنيف صحيح ⭐";selected=null}else document.getElementById("sortFeedback").textContent="جرّبوا صندوقًا آخر! تذكروا الكلمة مع أداتها."}
+function finishSort(){if(sortDone<sortItems.length){document.getElementById("sortFeedback").textContent=`باقي ${sortItems.length-sortDone} كلمات. أكملوا التصنيف!`;return}show("errors");ei=0;renderError()}
+function renderError(){let x=errorItems[ei];document.getElementById("errorPic").textContent=x.p;document.getElementById("errorPhrase").textContent=x.shown;document.getElementById("errorFeedback").textContent="";document.getElementById("errorNext").classList.add("hidden");document.querySelectorAll("#errors .choice").forEach(b=>b.disabled=false)}
+function answerError(v){let x=errorItems[ei],actual=x.shown.startsWith(x.a+" "),right=v===actual;document.querySelectorAll("#errors .choice").forEach(b=>b.disabled=true);if(right){addScore();document.getElementById("errorFeedback").textContent="Richtig! ممتاز! ⭐"}else document.getElementById("errorFeedback").textContent=`الإجابة الصحيحة: ${x.a} ${x.w}`;document.getElementById("errorNext").classList.remove("hidden")}
+function nextError(){ei++;if(ei<errorItems.length)renderError();else{show("final");document.getElementById("resultText").textContent=`جمعت الفرق ${score} نجمة من ${quizItems.length+sortItems.length+errorItems.length} نجمة ممكنة. رائع!`}}
+function restart(){startQuiz()}
+</script></body></html>
